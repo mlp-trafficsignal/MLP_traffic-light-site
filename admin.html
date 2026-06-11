@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>管理サイト | MLP Ch / 信号機</title>
+    <meta name="robots" content="noindex,nofollow">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <section class="login-gate" id="loginGate">
+      <form class="login-card" id="loginForm">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <h1>管理サイト ログイン</h1>
+        <p>管理画面を開くにはパスワードを入力してください。</p>
+        <label>
+          パスワード
+          <input id="loginPasswordInput" type="password" autocomplete="current-password">
+        </label>
+        <button type="submit">ログイン</button>
+        <p class="login-error" id="loginError"></p>
+      </form>
+    </section>
+
+    <header class="site-header">
+      <a class="brand" href="index.html#home" aria-label="公開サイトへ戻る">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>
+          <strong>管理サイト</strong>
+          <small>見た目を確認しながら作成</small>
+        </span>
+      </a>
+      <nav class="header-nav" aria-label="管理メニュー">
+        <a href="index.html#home">公開サイト</a>
+        <a href="#entry">紹介を作る</a>
+        <a href="#settings">設定</a>
+        <button class="logout-button" id="logoutButton" type="button">ログアウト</button>
+      </nav>
+    </header>
+
+    <main class="admin-shell">
+      <section class="admin-hero">
+        <div>
+          <p class="eyebrow">Preview first</p>
+          <h1>カードと詳細ページを、見ながら作る</h1>
+          <p>ここでは「紹介1件」を作り、保存時に都道府県・カテゴリ・メーカーを選ぶ流れを試せます。正式版ではログイン、保存、画像軽量化、自動反映までつなげます。</p>
+        </div>
+        <div class="admin-status">
+          <span>PC / スマホ確認</span>
+          <strong>対応予定</strong>
+        </div>
+      </section>
+
+      <section class="work-menu" aria-label="管理画面メニュー">
+        <a href="#entry">
+          <strong>紹介を作る</strong>
+          <span>灯器の1件を登録</span>
+        </a>
+        <a href="#displaySettings">
+          <strong>画像表示を決める</strong>
+          <span>トップ・県ページ</span>
+        </a>
+        <a href="#masterSettings">
+          <strong>選択肢を増やす</strong>
+          <span>メーカー・カテゴリ</span>
+        </a>
+        <a href="#termsSettings">
+          <strong>基礎用語を作る</strong>
+          <span>レンズ・愛称・用語集</span>
+        </a>
+        <a href="#publishSettings">
+          <strong>公開準備</strong>
+          <span>バックアップ・移行</span>
+        </a>
+      </section>
+
+      <section id="entry" class="admin-layout">
+        <form class="editor-panel" id="entryForm">
+          <div class="panel-heading">
+            <p class="eyebrow">紹介1件</p>
+            <h2>紹介を追加</h2>
+          </div>
+
+          <section class="image-upload-box">
+            <div>
+              <strong>カードに出す代表写真</strong>
+              <p>一覧カードと詳細ページの最初に出る写真です。</p>
+            </div>
+            <label class="file-drop">
+              <span>代表写真を選ぶ</span>
+              <input id="coverInput" type="file" accept="image/*">
+            </label>
+          </section>
+
+          <label>
+            タイトル
+            <input id="titleInput" type="text" value="〇〇交差点の角型灯器">
+          </label>
+
+          <label>
+            短い説明
+            <textarea id="summaryInput" rows="3">角型灯器の雰囲気が分かる、資料向けの紹介カードです。</textarea>
+          </label>
+
+          <div class="field-grid">
+            <label>
+              都道府県
+              <select id="prefInput"></select>
+            </label>
+            <label>
+              カテゴリ
+              <select id="categoryInput"></select>
+            </label>
+            <label>
+              メーカー
+              <select id="makerInput"></select>
+            </label>
+            <label>
+              市区町村
+              <input id="cityInput" type="text" value="東京都内">
+            </label>
+          </div>
+
+          <section class="intersection-box">
+            <div>
+              <strong>交差点名</strong>
+              <p>交差点名がない場所は「なし」を選べます。</p>
+            </div>
+            <div class="segmented wide" role="group" aria-label="交差点名の有無">
+              <button class="active" id="intersectionHasButton" type="button" data-intersection="has">あり</button>
+              <button id="intersectionNoneButton" type="button" data-intersection="none">なし</button>
+            </div>
+            <label id="intersectionNameField">
+              交差点名
+              <input id="intersectionInput" type="text" value="〇〇交差点" placeholder="例: 〇〇交差点">
+            </label>
+          </section>
+
+          <section class="image-upload-box detail-photo-editor">
+            <div>
+              <strong>詳細ページに載せる写真</strong>
+              <p>青点灯・黄点灯・赤点灯・銘板・背面などを、ここに何枚でも追加します。</p>
+            </div>
+            <div id="detailPhotoList" class="detail-photo-list"></div>
+            <button class="add-photo-button" id="addPhotoButton" type="button">詳細写真を追加</button>
+          </section>
+
+          <label>
+            住所
+            <input id="addressInput" type="text" value="東京都〇〇区〇〇">
+          </label>
+
+          <label>
+            Google Mapリンク
+            <input id="mapInput" type="url" placeholder="https://maps.google.com/...">
+          </label>
+
+          <label>
+            動画リンク
+            <input id="videoInput" type="url" placeholder="https://youtube.com/...">
+          </label>
+
+          <label>
+            解説
+            <textarea id="bodyInput" rows="6">ここに紹介文を入れます。現地で確認できた特徴、灯器の形、レンズや銘板の情報などをまとめます。</textarea>
+          </label>
+
+          <section class="save-box">
+            <div>
+              <strong>保存</strong>
+              <p>試作版では、このブラウザ内に保存して流れを確認できます。</p>
+            </div>
+            <div class="save-actions">
+              <button id="saveDraftButton" type="button">下書き保存</button>
+              <button id="savePublishButton" type="button">公開として保存</button>
+            </div>
+          </section>
+        </form>
+
+        <aside class="preview-panel">
+          <div class="preview-toolbar">
+            <strong>公開前プレビュー</strong>
+            <div class="segmented" role="group" aria-label="表示サイズ">
+              <button class="active" type="button" data-preview="desktop">PC</button>
+              <button type="button" data-preview="mobile">スマホ</button>
+            </div>
+          </div>
+
+          <div class="preview-frame desktop" id="previewFrame">
+            <h3>カード表示</h3>
+            <div id="cardPreview"></div>
+            <h3>詳細ページ表示</h3>
+            <div id="detailPreview"></div>
+          </div>
+
+          <div class="saved-panel">
+            <h3>保存した紹介</h3>
+            <div id="savedEntries"></div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="settings" class="top-manager section-anchor">
+        <span id="displaySettings"></span>
+        <div class="section-heading">
+          <p class="eyebrow">Top page</p>
+          <h2>トップ画像管理</h2>
+          <p>公開済みの紹介から、トップ上部に出す画像を選びます。</p>
+        </div>
+        <div class="top-manager-layout">
+          <article class="manager-card">
+            <h3>トップ画像を追加</h3>
+            <div class="mini-form">
+              <select id="topEntryInput"></select>
+              <input id="topTitleInput" type="text" placeholder="表示名 例: 角型灯器">
+              <button id="addTopImageButton" type="button">トップに追加</button>
+            </div>
+          </article>
+          <article class="manager-card">
+            <h3>現在のトップ画像</h3>
+            <div id="topImageList" class="top-image-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="top-manager">
+        <div class="section-heading">
+          <p class="eyebrow">Prefecture pages</p>
+          <h2>都道府県画像管理</h2>
+          <p>都道府県一覧に出す1枚と、県ページ上部のピックアップ画像を選びます。</p>
+        </div>
+        <div class="top-manager-layout">
+          <article class="manager-card">
+            <h3>県の画像を設定</h3>
+            <div class="mini-form">
+              <select id="prefSettingInput"></select>
+              <select id="prefEntryInput"></select>
+              <button id="setPrefCoverButton" type="button">一覧用トップ画像にする</button>
+              <button id="addPrefPickupButton" type="button">ピックアップに追加</button>
+            </div>
+          </article>
+          <article class="manager-card">
+            <h3>現在の県画像</h3>
+            <div id="prefImageList" class="top-image-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="masterSettings" class="management-grid section-anchor">
+        <article class="manager-card">
+          <h2>メーカー管理</h2>
+          <p>正式名と別名を追加できます。別名でも検索に引っかかるようにします。</p>
+          <div class="mini-form">
+            <input id="newMakerInput" type="text" placeholder="正式名 例: 日本信号">
+            <input id="newMakerAliasesInput" type="text" placeholder="別名 例: 日信, NISSHIN">
+            <button id="addMakerButton" type="button">追加</button>
+          </div>
+          <div id="makerList" class="maker-admin-list"></div>
+        </article>
+        <article class="manager-card">
+          <h2>カテゴリ管理</h2>
+          <p>県ごとに違うカテゴリを追加できます。保存時に選んだ県に紐づきます。</p>
+          <div class="mini-form">
+            <select id="categoryPrefInput"></select>
+            <input id="newCategoryInput" type="text" placeholder="例: 角型灯器">
+            <button id="addCategoryButton" type="button">追加</button>
+          </div>
+          <div id="categoryList" class="tag-list"></div>
+        </article>
+        <article class="manager-card">
+          <h2>写真タグ管理</h2>
+          <p>詳細写真でよく使うタグを追加できます。写真編集時に候補として出ます。</p>
+          <div class="mini-form">
+            <input id="newPhotoTagInput" type="text" placeholder="例: 銘板">
+            <button id="addPhotoTagButton" type="button">追加</button>
+          </div>
+          <div id="photoTagList" class="tag-list"></div>
+        </article>
+        <article class="manager-card">
+          <h2>道路標識</h2>
+          <p>入口だけ先に用意し、後から標識用カテゴリと紹介を追加できる構造にします。</p>
+        </article>
+      </section>
+
+      <section id="termsSettings" class="top-manager section-anchor">
+        <div class="section-heading">
+          <p class="eyebrow">Terms</p>
+          <h2>基礎用語の件を作る</h2>
+          <p>レンズ、灯器の愛称、用語集に載せる1件を作成します。</p>
+        </div>
+        <div class="top-manager-layout">
+          <article class="manager-card">
+            <h3>基礎用語を1件追加</h3>
+            <div class="mini-form">
+              <label>
+                掲載先
+              </label>
+              <select id="termGroupInput">
+                <option value="lens">レンズ</option>
+                <option value="nickname">灯器の愛称</option>
+                <option value="glossary">用語集</option>
+              </select>
+              <label>
+                件名
+              </label>
+              <input id="termTitleInput" type="text" placeholder="例: 300mmレンズ">
+              <label>
+                解説
+              </label>
+              <textarea id="termBodyInput" rows="5" placeholder="説明文を入力"></textarea>
+              <div id="termExtraFields" class="term-extra-fields"></div>
+              <label class="file-drop compact">
+                <span>画像を選ぶ</span>
+                <input id="termImageInput" type="file" accept="image/*">
+              </label>
+              <button id="addTermButton" type="button">この件を追加</button>
+            </div>
+          </article>
+          <article class="manager-card">
+            <h3>追加済み用語</h3>
+            <div id="termList" class="term-admin-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="publishSettings" class="top-manager section-anchor">
+        <div class="section-heading">
+          <p class="eyebrow">Publish</p>
+          <h2>公開準備</h2>
+          <p>入力した内容をバックアップし、公開用の保存方式へ移す準備をします。</p>
+        </div>
+        <div class="top-manager-layout">
+          <article class="manager-card">
+            <h3>データを書き出す</h3>
+            <p>紹介、メーカー、カテゴリ、トップ画像、県画像、基礎用語、写真タグをまとめて保存します。</p>
+            <button class="export-button" id="exportDataButton" type="button">バックアップを書き出す</button>
+            <button class="export-button secondary" id="exportPublicDataButton" type="button">公開用データ一式を作る</button>
+            <p id="exportStatus" class="empty-note"></p>
+            <a id="manualDownloadLink" class="manual-download-link" href="#" download="mlp-signal-backup.json" hidden>保存用リンクを開く</a>
+            <textarea id="exportTextArea" class="export-textarea" rows="6" readonly hidden></textarea>
+            <div id="publicDataFiles" class="public-data-files"></div>
+          </article>
+          <article class="manager-card">
+            <h3>データを読み込む</h3>
+            <p>書き出したバックアップを読み込みます。公開方式へ移す前の確認にも使えます。</p>
+            <label class="file-drop compact">
+              <span>バックアップを選ぶ</span>
+              <input id="importDataInput" type="file" accept="application/json,.json">
+            </label>
+            <p id="importStatus" class="empty-note"></p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="data.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>
